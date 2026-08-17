@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator HSD Lokomotif Modern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top left, #0f172a, #1e293b, #0f172a);
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glow-effect {
+      box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.3);
+    }
+    .glow-button {
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px -2px rgba(14, 165, 233, 0.4);
+    }
+    .glow-button:hover {
+      box-shadow: 0 6px 25px 0px rgba(14, 165, 233, 0.6);
+      transform: translateY(-1px);
+    }
+    select option {
+      background-color: #1e293b;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-100 relative overflow-x-hidden">
+
+  <!-- Ambient Light Orbs -->
+  <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="glass-card rounded-3xl shadow-2xl max-w-xl w-full p-6 sm:p-8 space-y-7 relative z-10 glow-effect">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-slate-700/60 pb-5">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/20">
+          <i class="fa-solid fa-train-subway text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+            Kalkulator HSD
+          </h1>
+          <p class="text-xs text-slate-400 font-medium mt-0.5">Sistem Estimasi Bahan Bakar Lokomotif</p>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 bg-slate-800/80 border border-slate-700/50 px-3 py-1.5 rounded-full text-[11px] text-emerald-400 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Live DB
+      </div>
+    </div>
+
+    <!-- Form Inputs -->
+    <div class="space-y-5">
+      
+      <!-- Jenis Lokomotif -->
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-engine text-cyan-400"></i>
+          Jenis Lokomotif
+        </label>
+        <div class="relative">
+          <select id="selectLoko" class="w-full bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-slate-100 focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition appearance-none cursor-pointer">
+            <option value="">-- Memuat data lokomotif... --</option>
+          </select>
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rute / Stasiun -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Stasiun Asal -->
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-emerald-400"></i>
+            Stasiun Asal
+          </label>
+          <div class="relative">
+            <select id="selectAsal" disabled class="w-full bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-slate-100 focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none transition appearance-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              <option value="">-- Memuat stasiun... --</option>
+            </select>
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stasiun Tujuan -->
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-flag-checkered text-cyan-400"></i>
+            Stasiun Tujuan
+          </label>
+          <div class="relative">
+            <select id="selectTujuan" disabled class="w-full bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-slate-100 focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition appearance-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              <option value="">-- Pilih Stasiun Asal --</option>
+            </select>
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frekuensi Perjalanan (Trip Input Number) -->
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-arrows-rotate text-cyan-400"></i>
+          Jumlah Perjalanan (Faktor Pengali Trip)
+        </label>
+        <div class="relative">
+          <input type="number" id="inputTrip" min="1" value="1" placeholder="Masukkan jumlah perjalanan" class="w-full bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-slate-100 focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition" />
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-xs">
+            kali
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button id="btnHitung" onclick="hitungHSD()" class="w-full bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-bold py-3.5 px-6 rounded-xl text-sm glow-button flex items-center justify-center gap-2.5 mt-2 transition-all">
+        <i class="fa-solid fa-calculator text-base"></i>
+        Hitung Estimasi HSD
+      </button>
+    </div>
+
+    <!-- Hasil Perhitungan -->
+    <div id="resultCard" class="hidden bg-slate-900/80 border border-slate-700/70 rounded-2xl p-5 space-y-3.5 animate-fade-in backdrop-blur-md">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <span class="text-xs font-medium text-slate-400 flex items-center gap-2">
+          <i class="fa-solid fa-route text-slate-400"></i> Jarak Tempuh Single Trip
+        </span>
+        <span id="txtJarak" class="font-semibold text-sm text-slate-200">0 km</span>
+      </div>
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <span class="text-xs font-medium text-slate-400 flex items-center gap-2">
+          <i class="fa-solid fa-gauge-high text-slate-400"></i> Rasio Konsumsi
+        </span>
+        <span id="txtRasio" class="font-semibold text-sm text-slate-200">0 L/km</span>
+      </div>
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <span class="text-xs font-medium text-slate-400 flex items-center gap-2">
+          <i class="fa-solid fa-fire text-amber-400"></i> Konsumsi Perjalanan (<span id="txtTripMultiplier">1</span>x)
+        </span>
+        <span id="txtKonsumsiTrip" class="font-semibold text-sm text-amber-300">0 Liter</span>
+      </div>
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <span class="text-xs font-medium text-slate-400 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i> Cadangan Minimum HSD
+        </span>
+        <span class="font-semibold text-sm text-emerald-400">250.00 Liter</span>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-sm font-bold text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-gas-pump text-cyan-400"></i> Total Kebutuhan HSD
+        </span>
+        <span id="txtTotalHSD" class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">0 Liter</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwNgYp7r1TBhtJ_MTXCwmYK0CrAbTHcBgzWptjgZOxt_oPCXJ56whiy-exn2TCyrPRn/exec';
+    const MIN_HSD = 250; // Stok minimum HSD
+
+    let dataLokomotif = [];
+    let dataRute = [];
+
+    async function loadSpreadsheetData() {
+      try {
+        const response = await fetch(API_URL);
+        const data = await response.json();
+
+        dataLokomotif = data.lokomotif;
+        dataRute = data.rute;
+
+        populateDropdowns();
+      } catch (err) {
+        console.error(err);
+        alert('Gagal mengambil data dari Google Sheets. Pastikan URL Apps Script sudah benar.');
+      }
+    }
+
+    function populateDropdowns() {
+      const selectLoko = document.getElementById('selectLoko');
+      const selectAsal = document.getElementById('selectAsal');
+
+      selectLoko.innerHTML = '<option value="">-- Pilih Jenis Lokomotif --</option>';
+      dataLokomotif.forEach(loko => {
+        selectLoko.innerHTML += `<option value="${loko.rasio}">${loko.tipe} (${loko.rasio} L/km)</option>`;
+      });
+
+      const stasiunAsalList = [...new Set(dataRute.map(r => r.asal))];
+      selectAsal.innerHTML = '<option value="">-- Pilih Stasiun Asal --</option>';
+      stasiunAsalList.forEach(stasiun => {
+        selectAsal.innerHTML += `<option value="${stasiun}">${stasiun}</option>`;
+      });
+
+      selectAsal.disabled = false;
+      selectAsal.addEventListener('change', onStasiunAsalChange);
+    }
+
+    function onStasiunAsalChange(e) {
+      const asalSelected = e.target.value;
+      const selectTujuan = document.getElementById('selectTujuan');
+      selectTujuan.innerHTML = '<option value="">-- Pilih Stasiun Tujuan --</option>';
+
+      if (!asalSelected) {
+        selectTujuan.disabled = true;
+        return;
+      }
+
+      const ruteTersedia = dataRute.filter(r => r.asal === asalSelected);
+      ruteTersedia.forEach(r => {
+        selectTujuan.innerHTML += `<option value="${r.jarak}">${r.tujuan} (${r.jarak} km)</option>`;
+      });
+
+      selectTujuan.disabled = false;
+    }
+
+    function hitungHSD() {
+      const rasioRaw = parseFloat(document.getElementById('selectLoko').value);
+      const jarakRaw = parseFloat(document.getElementById('selectTujuan').value);
+      const multiplier = parseFloat(document.getElementById('inputTrip').value);
+
+      if (isNaN(rasioRaw) || isNaN(jarakRaw)) {
+        alert('Harap pilih Lokomotif, Stasiun Asal, dan Stasiun Tujuan terlebih dahulu.');
+        return;
+      }
+
+      if (isNaN(multiplier) || multiplier < 1) {
+        alert('Masukkan jumlah perjalanan minimal 1.');
+        return;
+      }
+
+      // Perkalian konsumsi trip berdasarkan berapa kali perjalanan
+      const konsumsiTrip = (rasioRaw * jarakRaw) * multiplier;
+
+      // Penjumlahan total dengan minimum HSD (250 Liter)
+      const totalKebutuhan = konsumsiTrip + MIN_HSD;
+
+      document.getElementById('txtJarak').textContent = `${jarakRaw} km`;
+      document.getElementById('txtRasio').textContent = `${rasioRaw} L/km`;
+      document.getElementById('txtTripMultiplier').textContent = `${multiplier}`;
+      document.getElementById('txtKonsumsiTrip').textContent = `${konsumsiTrip.toFixed(2)} Liter`;
+      document.getElementById('txtTotalHSD').textContent = `${totalKebutuhan.toFixed(2)} Liter`;
+      
+      document.getElementById('resultCard').classList.remove('hidden');
+    }
+
+    window.onload = loadSpreadsheetData;
+  </script>
+</body>
+</html>
